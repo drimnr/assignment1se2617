@@ -4,9 +4,15 @@ public class Point {
     private double x;
     private double y;
 
+
+
     // constructor having both parameters
+    public Point(double x, double y) {
 
+    }
     // distance(Point dest) - distance from current point to the dest point
-
+    public double distance(Point dest) {
+        return 1;
+    }
     // toString
 }
