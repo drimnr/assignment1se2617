@@ -3,6 +3,7 @@ import models.Shape;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class MyApplication {
@@ -11,7 +12,7 @@ public class MyApplication {
 
         Scanner sc = new Scanner(file);
         Shape shape = new Shape();
-
+        sc.useLocale(Locale.US);
         while (sc.hasNext()) {
             double x = sc.nextDouble();
             double y = sc.nextDouble();

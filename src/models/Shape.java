@@ -1,42 +1,45 @@
 package models;
-import models.Point;
-public class Shape {
 
-    // container of Points (e.g. ArrayList<Point>)
-    Point[] points = new Point[100];
-    int size = 0;
+import java.util.ArrayList;
+
+public class Shape {
+    // container of Points
+    private ArrayList<Point> points = new ArrayList<>();
+
     // addPoint(Point) - adds to the container
     public void addPoint(Point point) {
-        points[size] = point;
-        size++;
+        points.add(point);
     }
-    double perimeter = 0;
-    double longest = 0;
+
     // calculatePerimeter()
     public double calculatePerimeter() {
-        double p = 0;
-        for (int i = 0; i < size; i++) {
-            p += points[i].distance(points[(i + 1) % size]);
+        double perimeter = 0;
+        int n = points.size();
+        for (int i = 0; i < n; i++) {
+            perimeter += points.get(i).distance(points.get((i + 1) % n));
         }
-        this.perimeter = p;
         return perimeter;
     }
 
-
     // getAverageSide()
     public double getAverageSide() {
-        return this.perimeter / this.size;
+        if (points.isEmpty()) {
+            return 0;
+        }
+        return calculatePerimeter() / points.size();
     }
-
 
     // getLongestSide()
     public double getLongest() {
-        for (int i = 0; i < size; i++) {
-            this.longest = Math.max(this.longest, points[i].distance(points[(i + 1) % size]));
+        double longest = 0;
+        int n = points.size();
+        for (int i = 0; i < n; i++) {
+            longest = Math.max(longest, points.get(i).distance(points.get((i + 1) % n)));
         }
-        return this.longest;
+        return longest;
     }
+
     public int getSize() {
-        return this.size;
+        return points.size();
     }
 }
