@@ -18,6 +18,7 @@ public class MyApplication {
 
             Point point = new Point(x, y);
             shape.addPoint(point);
+            System.out.println(point.getXY());
         }
         System.out.println(shape.getSize());
         System.out.println(shape.calculatePerimeter());

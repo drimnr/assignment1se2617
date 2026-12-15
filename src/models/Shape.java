@@ -14,8 +14,8 @@ public class Shape {
 
     // calculatePerimeter()
     public double calculatePerimeter() {
-        for (int i = 0; i < size - 1; i++) {
-            perimeter += points[i].distance(points[i + 1]);
+        for (int i = 0; i < size; i++) {
+            perimeter += points[i].distance(points[(i + 1) % size]);
         }
         return perimeter;
     }
@@ -28,8 +28,12 @@ public class Shape {
 
 
     // getLongestSide()
-    public boolean getLongest() {
-        return false;
+    public double getLongest() {
+        double longest = 0;
+        for (int i = 0; i < size; i++) {
+            longest = Math.max(longest, points[i].distance(points[(i + 1) % size]));
+        }
+        return longest;
     }
     public int getSize() {
         return size;
