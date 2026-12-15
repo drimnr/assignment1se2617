@@ -11,31 +11,32 @@ public class Shape {
         size++;
     }
     double perimeter = 0;
-
+    double longest = 0;
     // calculatePerimeter()
     public double calculatePerimeter() {
+        double p = 0;
         for (int i = 0; i < size; i++) {
-            perimeter += points[i].distance(points[(i + 1) % size]);
+            p += points[i].distance(points[(i + 1) % size]);
         }
+        this.perimeter = p;
         return perimeter;
     }
 
 
     // getAverageSide()
     public double getAverageSide() {
-        return perimeter / size;
+        return this.perimeter / this.size;
     }
 
 
     // getLongestSide()
     public double getLongest() {
-        double longest = 0;
         for (int i = 0; i < size; i++) {
-            longest = Math.max(longest, points[i].distance(points[(i + 1) % size]));
+            this.longest = Math.max(this.longest, points[i].distance(points[(i + 1) % size]));
         }
-        return longest;
+        return this.longest;
     }
     public int getSize() {
-        return size;
+        return this.size;
     }
 }

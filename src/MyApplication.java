@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 public class MyApplication {
     public static void main(String[] args) throws FileNotFoundException {
-        File file = new File("/Users/arsenomarov/IdeaProjects/assignment1se2617/src/source");
+        File file = new File("src/source");
 
         Scanner sc = new Scanner(file);
         Shape shape = new Shape();
