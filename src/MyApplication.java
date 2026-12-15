@@ -20,9 +20,9 @@ public class MyApplication {
             Point point = new Point(x, y);
             shape.addPoint(point);
         }
-        //System.out.println(shape.getSize());
-        System.out.println(shape.calculatePerimeter());
-        System.out.println(shape.getAverageSide());
-        System.out.println(shape.getLongest());
+        sc.close();
+        System.out.println("Perimeter: " + shape.calculatePerimeter());
+        System.out.println("Avg. Side: " + shape.getAverageSide());
+        System.out.println("Longest Side: " + shape.getLongest());
     }
 }

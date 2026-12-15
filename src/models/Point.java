@@ -9,14 +9,6 @@ public class Point {
         this.y = y;
     }
 
-    public double getX() {
-        return x;
-    }
-
-    public double getY() {
-        return y;
-    }
-
     // distance(Point dest) - distance from current point to the dest point
     public double distance(Point dest) {
         double dx = dest.x - x;

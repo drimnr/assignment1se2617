@@ -38,8 +38,4 @@ public class Shape {
         }
         return longest;
     }
-
-    public int getSize() {
-        return points.size();
-    }
 }
